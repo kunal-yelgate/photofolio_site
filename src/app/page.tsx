@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Navbar from "./components/Navbar";
 import CustomCursor from "./components/CustomCursor";
 import ScrollProgress from "./components/ScrollProgress";
@@ -105,7 +106,7 @@ function ChapterHeading({
 }: {
   number: string;
   eyebrow: string;
-  title: string;
+  title: ReactNode;
   description?: string;
 }) {
   return (
