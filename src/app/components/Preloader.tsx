@@ -6,20 +6,20 @@ export default function Preloader() {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    const reducedMotion = window.matchMedia(
+    const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
-    );
+    ).matches;
 
-    if (reducedMotion.matches) {
-      setVisible(false);
-      return;
-    }
+    // Keep a short, static intro for users who prefer reduced motion.
+    // Everyone else gets the full staircase animation.
+    const duration = prefersReducedMotion ? 1800 : 4200;
 
     document.body.style.overflow = "hidden";
 
     const timer = window.setTimeout(() => {
       setVisible(false);
-    }, 4200);
+      document.body.style.overflow = "";
+    }, duration);
 
     return () => {
       window.clearTimeout(timer);
