@@ -190,14 +190,14 @@ export default function Home() {
       <section id="home" className="editorial-hero">
         <div className="hero-grain" aria-hidden="true" />
         <div className="hero-topline">
-          <span>PORTFOLIO / VOL. 01</span>
-          <span>COMPUTER SCIENCE · INDIA</span>
+          <span>KY / FIELD NOTES — 2026</span>
+          <span>CSE STUDENT · BUILDER · INDIA</span>
         </div>
 
         <div className="hero-layout">
           <div className="hero-copy">
             <Reveal>
-              <p className="hero-kicker"><span className="status-dot" /> DEVELOPER · BUILDER · PROBLEM SOLVER</p>
+              <p className="hero-kicker"><span className="status-dot" /> COMPUTER SCIENCE STUDENT / DEVELOPER IN PROGRESS</p>
               <h1>Kunal<br /><em>Yelgate.</em></h1>
               <p className="hero-lede">
                 I build useful digital products at the intersection of full-stack engineering and AI.
@@ -225,7 +225,7 @@ export default function Home() {
 
         <div className="hero-bottomline">
           <span>SCROLL TO EXPLORE</span>
-          <span>INDEPENDENTLY BUILT · ALWAYS ITERATING</span>
+          <span>OPEN SOURCE · PROJECTS · EXPERIMENTS</span>
           <a href="#projects">↓</a>
         </div>
       </section>
@@ -237,7 +237,7 @@ export default function Home() {
         <div className="section-inner">
           <ChapterHeading
             number="01"
-            eyebrow="CHAPTER 01 — SELECTED WORK"
+            eyebrow="01 / SELECTED WORK — BUILT TO SOLVE"
             title={<>Things I&apos;ve<br /><em>been building.</em></>}
             description="A selection of projects exploring developer tooling, full-stack products and privacy-aware AI systems."
           />
@@ -276,7 +276,7 @@ export default function Home() {
         <div className="section-inner">
           <ChapterHeading
             number="02"
-            eyebrow="CHAPTER 02 — THE STACK"
+            eyebrow="02 / TOOLKIT — THE PARTS THAT SHIP"
             title={<>Every layer<br /><em>has a purpose.</em></>}
             description="A practical map of the technologies I have been learning and using across my projects. No arbitrary skill percentages."
           />
@@ -310,7 +310,7 @@ export default function Home() {
         <div className="section-inner">
           <ChapterHeading
             number="03"
-            eyebrow="CHAPTER 03 — THE AUTHOR"
+            eyebrow="03 / THE PERSON BEHIND THE CODE"
             title={<>Curious by nature.<br /><em>Builder by habit.</em></>}
           />
           <div className="story-grid">
@@ -340,7 +340,7 @@ export default function Home() {
         <div className="section-inner">
           <ChapterHeading
             number="04"
-            eyebrow="CHAPTER 04 — EXPERIENCE"
+            eyebrow="04 / EXPERIENCE — LEARNING IN PUBLIC"
             title={<>Learning in the<br /><em>real world.</em></>}
             description="Open-source contribution experience and academic background."
           />
@@ -389,6 +389,30 @@ export default function Home() {
         </div>
       </section>
 
+
+      <section id="receipts" className="editorial-section receipts-section">
+        <div className="section-inner">
+          <ChapterHeading number="05" eyebrow="05 / PROOF OF WORK" title={<>Less talk.<br /><em>More receipts.</em></>} description="A few verifiable signals from building, contributing and learning in public." />
+          <div className="receipt-grid">
+            <Reveal><article className="receipt-card receipt-featured"><span className="receipt-label">OPEN SOURCE / NEXUS SPRING OF CODE</span><strong>10<span>+</span></strong><h3>Merged pull requests</h3><p>Contributions across backend reliability, data consistency, dashboard experience and application stability.</p><span className="receipt-stamp">MERGED ↗</span></article></Reveal>
+            <Reveal delay={90}><article className="receipt-card"><span className="receipt-label">PROJECT / 001</span><strong>01</strong><h3>RepoLens</h3><p>A repository intelligence tool exploring deterministic codebase maps, dependency relationships and grounded onboarding documentation.</p><a href="https://github.com/kunal-yelgate/repolens" target="_blank" rel="noreferrer">INSPECT THE REPO ↗</a></article></Reveal>
+            <Reveal delay={160}><article className="receipt-card"><span className="receipt-label">RESEARCH / 002</span><strong>02</strong><h3>Privacy-first RAG</h3><p>An offline legal document retrieval research project focused on source-backed answers and matter-level access control.</p><a href="https://github.com/kunal-yelgate/Privacy-Preserving-RAG-Systems-for-Legal-Document-Retrieval" target="_blank" rel="noreferrer">READ THE RESEARCH ↗</a></article></Reveal>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" className="editorial-section contribution-section">
+        <div className="section-inner">
+          <ChapterHeading number="06" eyebrow="06 / HOW I CAN CONTRIBUTE" title={<>Useful skills.<br /><em>Real teamwork.</em></>} description="The kinds of problems I am actively learning to solve and would love to work on with an engineering team." />
+          <div className="contribution-list">
+            <Reveal><article><span>01</span><div><h3>Build product interfaces</h3><p>Responsive frontends, accessible components and thoughtful interactions that make complex products easier to use.</p></div><b>↗</b></article></Reveal>
+            <Reveal delay={70}><article><span>02</span><div><h3>Connect the full stack</h3><p>API integration, data modelling, authentication and application workflows across frontend and backend.</p></div><b>↗</b></article></Reveal>
+            <Reveal delay={140}><article><span>03</span><div><h3>Explore applied AI</h3><p>Retrieval pipelines, LLM integrations and developer tools that make information more useful and explainable.</p></div><b>↗</b></article></Reveal>
+            <Reveal delay={210}><article><span>04</span><div><h3>Contribute to a team</h3><p>Understand an existing codebase, work through reviews, debug carefully and ship improvements incrementally.</p></div><b>↗</b></article></Reveal>
+          </div>
+        </div>
+      </section>
+
       <section className="closing-marquee">
         <div className="closing-marquee-track">
           {[0, 1, 2, 3].map((item) => <span key={item}>MAKE IT USEFUL <i>✳</i> MAKE IT REAL <i>✳</i> KEEP SHIPPING <i>✳</i></span>)}
@@ -397,7 +421,7 @@ export default function Home() {
 
       <section id="contact" className="contact-section">
         <div className="section-inner">
-          <div className="contact-topline"><span>CHAPTER 05 — THE NEXT ONE</span><span>OPEN TO LEARNING & COLLABORATION</span></div>
+          <div className="contact-topline"><span>07 / THE NEXT CHAPTER</span><span>OPEN TO INTERNSHIPS · OPEN SOURCE · COLLABORATION</span></div>
           <Reveal>
             <h2>Have a good<br /><em>problem?</em></h2>
             <p>Let&apos;s talk about projects, internships, open-source work or ideas worth building.</p>
@@ -408,7 +432,7 @@ export default function Home() {
           </Reveal>
           <footer className="editorial-footer">
             <span>© 2026 KUNAL YELGATE</span>
-            <span>DESIGNED & BUILT WITH NEXT.JS</span>
+            <span>BUILT WITH CURIOSITY · SHIPPED WITH INTENT</span>
             <a href="#home">BACK TO THE BEGINNING ↑</a>
           </footer>
         </div>
