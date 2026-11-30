@@ -1277,7 +1277,23 @@ section[id] {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* Keep the intro visible, but remove motion for accessibility. */
   .portfolio-preloader {
+    animation: none;
+  }
+
+  .portfolio-preloader .preloader-loading {
+    animation: none;
+  }
+
+  .portfolio-preloader .preloader-loading p {
+    animation: none;
+    opacity: 1;
+    filter: none;
+  }
+
+  .portfolio-preloader .preloader-stairs,
+  .portfolio-preloader .preloader-revealed {
     display: none;
     animation: none;
   }
