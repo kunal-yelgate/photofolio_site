@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Archivo_Black } from "next/font/google";
 import "./globals.css";
+import "./editorial.css";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
