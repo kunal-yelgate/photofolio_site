@@ -389,6 +389,40 @@ export default function Home() {
         </div>
       </section>
 
+
+      <section id="receipts" className="editorial-section receipts-section">
+        <div className="section-inner">
+          <ChapterHeading
+            number="06"
+            eyebrow="CHAPTER 06 — THE RECEIPTS"
+            title={<>Proof over<br /><em>promises.</em></>}
+            description="A few concrete signals of work shipped, systems explored and engineering practice built through projects."
+          />
+          <div className="receipt-grid">
+            <Reveal><article className="receipt-card receipt-featured"><span className="receipt-label">OPEN SOURCE / CONTRIBUTIONS</span><strong>10<span>+</span></strong><h3>Merged pull requests</h3><p>Contributions through Nexus Spring of Code, spanning backend reliability, data consistency and dashboard improvements.</p><span className="receipt-stamp">SHIPPED ↗</span></article></Reveal>
+            <Reveal delay={80}><article className="receipt-card"><span className="receipt-label">DEVELOPER TOOLING</span><strong>01</strong><h3>Repository intelligence system</h3><p>RepoLens explores deterministic codebase mapping, dependency relationships and grounded onboarding documentation.</p><span className="receipt-index">01 / PROJECT</span></article></Reveal>
+            <Reveal delay={140}><article className="receipt-card"><span className="receipt-label">RESEARCH / PRIVACY</span><strong>02</strong><h3>Offline-first legal RAG</h3><p>A research prototype focused on private document retrieval, matter-level access and source-backed answers.</p><span className="receipt-index">02 / PROJECT</span></article></Reveal>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" className="editorial-section contribution-section">
+        <div className="section-inner">
+          <ChapterHeading
+            number="07"
+            eyebrow="CHAPTER 07 — WHERE I CAN CONTRIBUTE"
+            title={<>Good work<br /><em>takes a team.</em></>}
+            description="Areas where I am building practical experience and can contribute as an intern, collaborator or open-source teammate."
+          />
+          <div className="contribution-list">
+            <Reveal><article><span>01</span><div><h3>Full-stack development</h3><p>Build responsive product interfaces, connect APIs and work across the application stack.</p></div><b>↗</b></article></Reveal>
+            <Reveal delay={70}><article><span>02</span><div><h3>AI-powered applications</h3><p>Integrate LLM workflows, retrieval pipelines and evidence-aware features into useful products.</p></div><b>↗</b></article></Reveal>
+            <Reveal delay={140}><article><span>03</span><div><h3>Developer tooling</h3><p>Explore code analysis, repository automation and tools that reduce friction for engineering teams.</p></div><b>↗</b></article></Reveal>
+            <Reveal delay={210}><article><span>04</span><div><h3>Open-source collaboration</h3><p>Read unfamiliar code, communicate changes clearly, review feedback and ship maintainable pull requests.</p></div><b>↗</b></article></Reveal>
+          </div>
+        </div>
+      </section>
+
       <section className="closing-marquee">
         <div className="closing-marquee-track">
           {[0, 1, 2, 3].map((item) => <span key={item}>MAKE IT USEFUL <i>✳</i> MAKE IT REAL <i>✳</i> KEEP SHIPPING <i>✳</i></span>)}
@@ -397,7 +431,7 @@ export default function Home() {
 
       <section id="contact" className="contact-section">
         <div className="section-inner">
-          <div className="contact-topline"><span>CHAPTER 05 — THE NEXT ONE</span><span>OPEN TO LEARNING & COLLABORATION</span></div>
+          <div className="contact-topline"><span>CHAPTER 08 — THE NEXT ONE</span><span>OPEN TO LEARNING & COLLABORATION</span></div>
           <Reveal>
             <h2>Have a good<br /><em>problem?</em></h2>
             <p>Let&apos;s talk about projects, internships, open-source work or ideas worth building.</p>
@@ -408,7 +442,7 @@ export default function Home() {
           </Reveal>
           <footer className="editorial-footer">
             <span>© 2026 KUNAL YELGATE</span>
-            <span>DESIGNED & BUILT WITH NEXT.JS</span>
+            <span>AN OPEN BOOK · ALWAYS IN PROGRESS</span>
             <a href="#home">BACK TO THE BEGINNING ↑</a>
           </footer>
         </div>
