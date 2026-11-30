@@ -171,6 +171,7 @@ function ProjectVisual({ number }: { number: string }) {
 export default function Home() {
   return (
     <main className="min-h-screen bg-[#f4f1e8] text-black">
+  
       <Preloader />
       <ScrollProgress />
       <CustomCursor />
