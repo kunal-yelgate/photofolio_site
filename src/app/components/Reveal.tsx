@@ -14,6 +14,7 @@ export default function Reveal({
   useEffect(() => {
     const element = elementRef.current;
     if (!element) return;
+    document.documentElement.classList.add("motion-ready");
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reducedMotion || !("IntersectionObserver" in window)) {
