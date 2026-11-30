@@ -1118,3 +1118,167 @@ section[id] {
     font-size: 10px;
   }
 }
+
+/* ========================================
+   PORTFOLIO STAIRCASE PRELOADER
+======================================== */
+
+.portfolio-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000000;
+  overflow: hidden;
+  background: #80ed35;
+  animation: preloader-exit 0.45s ease 3.75s forwards;
+}
+
+.preloader-green {
+  position: absolute;
+  inset: 0;
+  background: #80ed35;
+}
+
+.preloader-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-align: center;
+  animation: loading-text-exit 0.7s ease 2.35s forwards;
+}
+
+.preloader-loading p {
+  font-size: clamp(13px, 1.2vw, 16px);
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  animation: loading-pulse 1.2s ease-in-out infinite;
+}
+
+.preloader-stairs {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: #111;
+  clip-path: polygon(
+    0 56%,
+    10% 56%,
+    10% 60%,
+    20% 60%,
+    20% 68%,
+    30% 68%,
+    30% 77%,
+    40% 77%,
+    40% 86%,
+    50% 86%,
+    50% 94%,
+    60% 94%,
+    60% 100%,
+    100% 100%,
+    0 100%
+  );
+  transform: translateY(100%);
+  animation: staircase-reveal 1s cubic-bezier(0.76, 0, 0.24, 1) 2.55s forwards;
+}
+
+.preloader-revealed {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: #fff;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(15px);
+  animation: revealed-text-enter 0.6s ease 3.35s forwards;
+}
+
+.preloader-revealed h2 {
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.preloader-revealed p {
+  margin-top: 8px;
+  font-size: 9px;
+  color: #999;
+}
+
+@keyframes loading-pulse {
+  0%, 100% {
+    opacity: 0.35;
+    filter: blur(2px);
+  }
+
+  50% {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes loading-text-exit {
+  to {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes staircase-reveal {
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes revealed-text-enter {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes preloader-exit {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .preloader-loading p {
+    font-size: 14px;
+  }
+
+  .preloader-stairs {
+    clip-path: polygon(
+      0 62%,
+      15% 62%,
+      15% 68%,
+      30% 68%,
+      30% 76%,
+      45% 76%,
+      45% 85%,
+      60% 85%,
+      60% 93%,
+      75% 93%,
+      75% 100%,
+      100% 100%,
+      0 100%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-preloader {
+    display: none;
+    animation: none;
+  }
+}
