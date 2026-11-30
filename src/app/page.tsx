@@ -2,8 +2,8 @@
 import Navbar from "./components/Navbar";
 import CustomCursor from "./components/CustomCursor";
 import ScrollProgress from "./components/ScrollProgress";
-import RocketIntro from "./components/RocketIntro";
 import Hero from "./components/Hero";
+import Preloader from "./components/Preloader";
 
 const projects = [
   {
@@ -171,8 +171,7 @@ function ProjectVisual({ number }: { number: string }) {
 export default function Home() {
   return (
     <main className="min-h-screen bg-[#f4f1e8] text-black">
-      <RocketIntro />
-
+      <Preloader />
       <ScrollProgress />
       <CustomCursor />
       {/* NAVIGATION */}
