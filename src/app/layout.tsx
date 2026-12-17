@@ -1,38 +1,30 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Archivo_Black } from "next/font/google";
+import { Space_Grotesk, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+const sans = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  variable: "--font-sans",
   display: "swap",
 });
 
-const archivoBlack = Archivo_Black({
+const mono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-archivo-black",
+  weight: ["400", "500"],
+  variable: "--font-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Kunal Yelgate | Developer Portfolio",
+  title: "Kunal Yelgate — Full-stack / AI engineering",
   description:
-    "AI & Full-Stack Developer portfolio showcasing projects, skills, and experience.",
+    "The portfolio of Kunal Yelgate: intelligent systems, digital experiences, and engineering experiments.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body
-        className={`${spaceGrotesk.variable} ${archivoBlack.variable}`}
-      >
-        {children}
-      </body>
+      <body className={`${sans.variable} ${mono.variable}`}>{children}</body>
     </html>
   );
 }
