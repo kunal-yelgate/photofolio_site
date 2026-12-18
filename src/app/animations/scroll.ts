@@ -25,15 +25,18 @@ export function createScrollExperience() {
       ease: "power3.out",
     });
 
-    gsap.utils.toArray<HTMLElement>(".section-label, .split-heading > *, .section-intro > *, .approach-item, .contact-section h2, .contact-section .button").forEach((element) => {
+    gsap.utils.toArray<HTMLElement>(
+      ".section-label, .split-heading > *, .section-intro > *, .reference-section-heading, .project-card, .about-copy > *, .about-visual, .skill-row, .approach-item, .contact-content > *",
+    ).forEach((element) => {
       gsap.from(element, {
-        y: 42,
-        opacity: 0,
-        duration: 0.85,
+        y: 26,
+        autoAlpha: 0,
+        duration: 0.72,
         ease: "power3.out",
+        immediateRender: false,
         scrollTrigger: {
           trigger: element,
-          start: "top 86%",
+          start: "top 88%",
           once: true,
         },
       });

@@ -5,15 +5,96 @@ import ProjectGallery from "./components/ProjectGallery";
 import { projects } from "@/data/projects";
 import PointerAtmosphere from "./components/PointerAtmosphere";
 import HeroTitle from "./components/HeroTitle";
+import Navbar from "./components/Navbar";
+import HangingAiCard from "./components/HangingAiCard";
+import GithubActivity from "./components/GithubActivity";
+import { FaAws, FaBrain, FaCodeBranch, FaDatabase, FaDocker, FaGitAlt, FaGithub, FaJava, FaLaptopCode, FaServer, FaTools } from "react-icons/fa";
+import {
+  SiC,
+  SiCplusplus,
+  SiExpress,
+  SiFirebase,
+  SiJavascript,
+  SiLangchain,
+  SiMongodb,
+  SiMysql,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiPostgresql,
+  SiPostman,
+  SiPython,
+  SiReact,
+  SiTailwindcss,
+  SiTypescript,
+} from "react-icons/si";
 
+const about = [
+  "I'm Kunal Yelgate, a Computer Science student and aspiring Software Engineer passionate about building practical software solutions.",
+  "My interests revolve around backend engineering, artificial intelligence, and full-stack development. I enjoy understanding how systems work behind the scenes, exploring new technologies, and turning ideas into functional applications.",
+  "Beyond personal projects, I actively explore open-source development and learn by collaborating with real-world codebases.",
+  "I'm currently focused on strengthening my engineering fundamentals, building meaningful projects, and growing as a developer.",
+] as const;
+
+const philosophy = "Learn deeply, build consistently, and never stop exploring.";
 const skillGroups = [
-  ["Languages & frontend", "C · C++ · JavaScript · TypeScript · Python · React · Next.js"],
-  ["Backend & AI", "Node.js · FastAPI · MongoDB · PostgreSQL · RAG · LangChain"],
-  ["Infrastructure & tools", "Docker · AWS · Git"],
+  {
+    title: "Programming Languages",
+    skills: [
+      { name: "C", icon: SiC },
+      { name: "C++", icon: SiCplusplus },
+      { name: "Java", icon: FaJava },
+      { name: "JavaScript", icon: SiJavascript },
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "Python", icon: SiPython },
+      { name: "SQL", icon: FaDatabase },
+    ],
+  },
+  {
+    title: "Frontend Technologies",
+    skills: [
+      { name: "React", icon: SiReact },
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "Tailwind CSS", icon: SiTailwindcss },
+    ],
+  },
+  {
+    title: "Backend Technologies",
+    skills: [
+      { name: "Node.js", icon: SiNodedotjs },
+      { name: "Express.js", icon: SiExpress },
+      { name: "REST APIs", icon: FaServer },
+    ],
+  },
+  {
+    title: "Databases",
+    skills: [
+      { name: "MySQL", icon: SiMysql },
+      { name: "PostgreSQL", icon: SiPostgresql },
+      { name: "MongoDB", icon: SiMongodb },
+      { name: "Firestore", icon: SiFirebase },
+    ],
+  },
+  {
+    title: "AI & Machine Learning",
+    skills: [
+      { name: "RAG", icon: FaBrain },
+      { name: "LangChain", icon: SiLangchain },
+    ],
+  },
+  {
+    title: "DevOps & Infrastructure",
+    skills: [
+      { name: "Docker", icon: FaDocker },
+      { name: "CI/CD", icon: FaCodeBranch },
+      { name: "AWS", icon: FaAws },
+    ],
+  },
 ];
 
 export default function Home() {
   return (
+    <>
+    <Navbar />
     <main id="top">
       <ScrollExperience />
       <PointerAtmosphere />
@@ -46,10 +127,47 @@ export default function Home() {
         <ProjectGallery projects={projects} />
       </section>
 
+      <section id="about" className="about-section section-frame reference-section">
+        <div className="reference-section-heading"><h2>About</h2><p>Full-stack / AI engineering</p></div>
+        <div className="about-layout">
+          <div className="about-content">
+            <div className="about-copy">
+              {about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              <p className="about-philosophy"><span>MY PHILOSOPHY</span>{philosophy}</p>
+              <div className="about-focus" aria-label="Areas of focus">
+                <span>Full-stack products</span>
+                <span>Applied AI</span>
+                <span>Privacy-aware systems</span>
+              </div>
+            </div>
+          </div>
+          <aside className="about-visual" aria-label="Interactive profile card">
+
+            <HangingAiCard />
+            <p className="about-visual-hint">DRAG OR CLICK TO SWING</p>
+          </aside>
+        </div>
+      </section>
+
       <section id="playground" className="playground-section section-frame reference-section">
         <div className="reference-section-heading"><h2>Skills &amp; Technologies</h2></div>
         <div className="skill-list">
-          {skillGroups.map(([group, skills]) => <div className="skill-row" key={group}><span>{group}</span><p>{skills}</p></div>)}
+          {skillGroups.map((group) => (
+            <div className="skill-row" key={group.title}>
+              <span>{group.title}</span>
+              <div className="skill-items">
+                {group.skills.map((skill) => {
+                  const SkillIcon = skill.icon;
+                  return (
+                    <div className="skill-item" key={skill.name}>
+                      <SkillIcon aria-hidden="true" />
+                      <span>{skill.name}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -58,18 +176,24 @@ export default function Home() {
         <div className="approach-grid">{[["01", "Understand"], ["02", "Architect"], ["03", "Engineer"], ["04", "Validate"], ["05", "Deploy"]].map(([number, title]) => <div className="approach-item" key={number}><span>{number}</span><h3>{title}</h3><p>Clarify the problem, make deliberate technical decisions, and keep the system useful.</p></div>)}</div>
       </section>
 
+      <section id="activities" className="activity-section section-frame reference-section">
+        <div className="reference-section-heading"><h2>Activities</h2><p>GitHub contributions · last 365 days</p></div>
+        <GithubActivity />
+      </section>
+
       <section id="contact" className="contact-section section-frame reference-section">
         <HeroCanvas variant="contact" />
         <div className="contact-content">
-          <p className="eyebrow">HAVE A PROJECT IN MIND?</p>
+          <p className="eyebrow">HAVE AN IDEA IN MIND?</p>
           <h2>Let&apos;s build something<br /><em>meaningful.</em></h2>
-          <p className="contact-summary">Open to thoughtful collaborations, interesting problems, and opportunities to build useful things.</p>
+          <p className="contact-summary">I’m open to collaborating on thoughtful projects, solving interesting problems, and building useful products.</p>
           <MagneticButton href="mailto:yelgatekunal@gmail.com">Get in touch</MagneticButton>
-          <div className="contact-links"><a href="mailto:yelgatekunal@gmail.com">yelgatekunal@gmail.com ↗</a><a href="https://github.com/kunal-yelgate" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/kunal-yelgate/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://dev.to/kunalyelgate" target="_blank" rel="noreferrer">DEV Community ↗</a><a href="mailto:yelgatekunal@gmail.com?subject=Resume%20request">Resume on request ↗</a></div>
+          <div className="contact-links"><a href="mailto:yelgatekunal@gmail.com">yelgatekunal@gmail.com</a><a href="https://github.com/kunal-yelgate" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.linkedin.com/in/kunal-yelgate/" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://dev.to/kunalyelgate" target="_blank" rel="noreferrer">DEV Community</a><a href="mailto:yelgatekunal@gmail.com?subject=Resume%20request">Resume on request</a></div>
         </div>
       </section>
 
-      <footer className="site-footer"><span>KUNAL YELGATE</span><span>© 2026 — BUILT WITH INTENTION.</span><a href="https://kunalyelgate.vercel.app/" target="_blank" rel="noreferrer">Portfolio ↗</a></footer>
+      <footer className="site-footer"><span>KUNAL YELGATE</span><span>© 2026 — BUILT WITH INTENTION.</span></footer>
     </main>
+    </>
   );
 }
